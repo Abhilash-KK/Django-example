@@ -1,0 +1,29 @@
+{% extends 'contacts_app/base.html' %}
+{% load static %}
+
+{% block title %}All Contacts{% endblock %}
+
+{% block content %}
+<div class="contact-grid">
+    {% for contact in contacts %}
+        <div class="contact-card">
+            <h3 style="color: var(--text-main);">{{ contact.name }}</h3>
+            <p class="contact-info">📧 {{ contact.email }}</p>
+            <p class="contact-info">📞 {{ contact.phone }}</p>
+            {% if contact.note %}
+                <p class="contact-info" style="margin-top: 0.5rem; font-style: italic;">"{{ contact.note|truncatewords:10 }}"</p>
+            {% endif %}
+            
+            <div class="contact-actions">
+                <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Edit</a>
+                <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">No contacts found in your directory.</p>
+            <a href="{% url 'contact_add' %}" class="btn btn-primary">Create your first contact</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

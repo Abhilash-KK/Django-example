@@ -1,0 +1,44 @@
+{% extends 'contacts_app/base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Edit Contact{% else %}Add Contact{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-main);">
+        {% if object %}Editing Contact: {{ object.name }}{% else %}Add New Contact{% endif %}
+    </h2>
+    
+    <form method="post" class="animate-in">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_name">Full Name</label>
+            <input type="text" name="name" id="id_name" maxlength="100" required placeholder="John Doe" value="{{ form.name.value|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="id_email">Email Address</label>
+            <input type="email" name="email" id="id_email" required placeholder="john@example.com" value="{{ form.email.value|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="id_phone">Phone Number</label>
+            <input type="text" name="phone" id="id_phone" maxlength="20" required placeholder="+1 234 567 890" value="{{ form.phone.value|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="id_note">Notes (Optional)</label>
+            <textarea name="note" id="id_note" rows="4" placeholder="Additional information...">{{ form.note.value|default:'' }}</textarea>
+        </div>
+        
+        <div class="actions">
+            <a href="{% url 'contact_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                {% if object %}Update Contact{% else %}Save Contact{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
