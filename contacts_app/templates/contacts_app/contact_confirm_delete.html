@@ -1,22 +1,39 @@
 {% extends 'contacts_app/base.html' %}
 {% load static %}
 
-{% block title %}Delete Contact{% endblock %}
+{% block title %}Delete Entry{% endblock %}
 
 {% block content %}
-<div class="card" style="max-width: 500px; margin: 4rem auto; text-align: center;">
-    <div style="background: rgba(239, 68, 68, 0.1); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: var(--danger); font-size: 1.5rem;">
-        ⚠️
+<div class="hero-section" style="height: 40vh; min-height: 300px;">
+    <h1>Confirm Action</h1>
+    <div class="hero-divider">.......</div>
+    <p>Are you sure you want to permanently remove this entry from our records?</p>
+</div>
+
+<div class="form-card animate-up" style="margin-top: -100px; position: relative; z-index: 10; text-align: center;">
+    <div style="background: rgba(231, 76, 60, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; color: #e74c3c; font-size: 2rem;">
+        <i class="fas fa-trash-alt"></i>
     </div>
-    <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-main);">Confirm Deletion</h2>
-    <p style="color: var(--text-muted); margin-bottom: 2rem;">Are you sure you want to delete <strong>{{ object.name }}</strong>? This action cannot be undone.</p>
+    
+    <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-dark); text-transform: uppercase; letter-spacing: 2px;">
+        Delete {{ object.name }}
+    </h2>
+    
+    <p style="color: var(--text-muted); margin-bottom: 3rem; line-height: 1.8;">
+        This action will permanently delete all records associated with <strong>{{ object.name }}</strong>. 
+        Are you sure you want to proceed?
+    </p>
     
     <form method="post">
         {% csrf_token %}
         <div style="display: flex; gap: 1rem; justify-content: center;">
-            <a href="{% url 'contact_list' %}" class="btn btn-secondary">No, keep it</a>
-            <button type="submit" class="btn btn-danger">Yes, delete permanently</button>
+            <a href="{% url 'contact_list' %}" class="btn btn-outline" style="flex: 1; text-align: center;">Keep Entry</a>
+            <button type="submit" class="btn btn-primary" style="flex: 1; background: #e74c3c;">Delete Record</button>
         </div>
     </form>
 </div>
+
+<footer style="margin-top: 4rem; background: #2d3436; padding: 3rem; text-align: center; color: #fdfdfd; font-size: 0.9rem;">
+    &copy; 2026 Premium Contact Management Portal. All rights reserved.
+</footer>
 {% endblock %}

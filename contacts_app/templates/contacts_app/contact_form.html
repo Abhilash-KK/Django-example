@@ -2,43 +2,53 @@
 {% load static %}
 
 {% block title %}
-    {% if object %}Edit Contact{% else %}Add Contact{% endif %}
+    {% if object %}Edit Contact{% else %}New Message{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="card" style="max-width: 600px; margin: 0 auto;">
-    <h2 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-main);">
-        {% if object %}Editing Contact: {{ object.name }}{% else %}Add New Contact{% endif %}
+<div class="hero-section" style="height: 40vh; min-height: 300px;">
+    <h1>{% if object %}Edit Entry{% else %}Join Us{% endif %}</h1>
+    <div class="hero-divider">.......</div>
+    <p>Please provide your details below and we will get back to you shortly.</p>
+</div>
+
+<div class="form-card animate-up" style="margin-top: -100px; position: relative; z-index: 10;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-dark); text-transform: uppercase; letter-spacing: 2px;">
+        Contact Details
     </h2>
     
-    <form method="post" class="animate-in">
+    <form method="post">
         {% csrf_token %}
         <div class="form-group">
-            <label for="id_name">Full Name</label>
-            <input type="text" name="name" id="id_name" maxlength="100" required placeholder="John Doe" value="{{ form.name.value|default:'' }}">
+            <label>Full Name</label>
+            <input type="text" name="name" required placeholder="John Doe" value="{{ form.name.value|default:'' }}">
         </div>
         
         <div class="form-group">
-            <label for="id_email">Email Address</label>
-            <input type="email" name="email" id="id_email" required placeholder="john@example.com" value="{{ form.email.value|default:'' }}">
+            <label>Email Address</label>
+            <input type="email" name="email" required placeholder="john@example.com" value="{{ form.email.value|default:'' }}">
         </div>
         
         <div class="form-group">
-            <label for="id_phone">Phone Number</label>
-            <input type="text" name="phone" id="id_phone" maxlength="20" required placeholder="+1 234 567 890" value="{{ form.phone.value|default:'' }}">
+            <label>Phone Number</label>
+            <input type="text" name="phone" required placeholder="+44 (0) 203 116 7711" value="{{ form.phone.value|default:'' }}">
         </div>
         
         <div class="form-group">
-            <label for="id_note">Notes (Optional)</label>
-            <textarea name="note" id="id_note" rows="4" placeholder="Additional information...">{{ form.note.value|default:'' }}</textarea>
+            <label>Your Message / Note</label>
+            <textarea name="note" rows="5" placeholder="Tell us how we can help...">{{ form.note.value|default:'' }}</textarea>
         </div>
         
-        <div class="actions">
-            <a href="{% url 'contact_list' %}" class="btn btn-secondary">Cancel</a>
-            <button type="submit" class="btn btn-primary">
-                {% if object %}Update Contact{% else %}Save Contact{% endif %}
+        <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+            <a href="{% url 'contact_list' %}" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+            <button type="submit" class="btn btn-primary" style="flex: 2;">
+                {% if object %}Update Information{% else %}Send Message{% endif %}
             </button>
         </div>
     </form>
 </div>
+
+<footer style="margin-top: 4rem; background: #2d3436; padding: 3rem; text-align: center; color: #fdfdfd; font-size: 0.9rem;">
+    &copy; 2026 Premium Contact Management Portal. All rights reserved.
+</footer>
 {% endblock %}

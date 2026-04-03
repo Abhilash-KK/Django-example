@@ -5,27 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Contact Manager{% endblock %}</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
     <link rel="stylesheet" href="{% static 'contacts_app/css/style.css' %}">
 </head>
 <body>
-    <div class="container animate-in">
-        <header>
-            <a href="{% url 'contact_list' %}" style="text-decoration: none;">
-                <h1>Contacts</h1>
-            </a>
-            {% if request.resolver_match.url_name == 'contact_list' %}
-                <a href="{% url 'contact_add' %}" class="btn btn-primary">+ Add Contact</a>
-            {% endif %}
-        </header>
-
-        <main>
-            {% block content %}
-            {% endblock %}
-        </main>
-
-        <footer>
-            &copy; 2026 Premium CRUD Operation Website. Built with Django.
-        </footer>
+    <div class="main-wrapper">
+        {% block content %}
+        {% endblock %}
     </div>
 </body>
 </html>

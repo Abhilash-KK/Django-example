@@ -1,29 +1,65 @@
 {% extends 'contacts_app/base.html' %}
 {% load static %}
 
-{% block title %}All Contacts{% endblock %}
+{% block title %}Contact Us - Premium Layout{% endblock %}
 
 {% block content %}
-<div class="contact-grid">
-    {% for contact in contacts %}
-        <div class="contact-card">
-            <h3 style="color: var(--text-main);">{{ contact.name }}</h3>
-            <p class="contact-info">📧 {{ contact.email }}</p>
-            <p class="contact-info">📞 {{ contact.phone }}</p>
-            {% if contact.note %}
-                <p class="contact-info" style="margin-top: 0.5rem; font-style: italic;">"{{ contact.note|truncatewords:10 }}"</p>
-            {% endif %}
-            
-            <div class="contact-actions">
-                <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Edit</a>
-                <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</a>
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="animate-up">
+        <h1>Contact Us</h1>
+        <div class="hero-divider">.......</div>
+        <p>Need an expert? You are more than welcomed to leave your contact info and we will be in touch shortly.</p>
+        <a href="{% url 'contact_add' %}" class="btn btn-primary" style="margin-top: 3rem; padding: 1.2rem 2.5rem; font-size: 1.1rem; border-radius: 50px; box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);">Leave a Message</a>
+    </div>
+</section>
+
+<!-- INFO SECTION -->
+<section class="info-section">
+    <div class="info-grid">
+        <div class="info-box">
+            <i class="fas fa-home"></i>
+            <h3>Visit Us</h3>
+            <p>2 Elizabeth St. London, UK</p>
+        </div>
+        <div class="info-box">
+            <i class="fas fa-phone"></i>
+            <h3>Call Us</h3>
+            <p class="highlight">+44 (0) 203 116 7711</p>
+        </div>
+        <div class="info-box">
+            <i class="fas fa-envelope"></i>
+            <h3>Contact Us</h3>
+            <p class="highlight">noreply@noland.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- CRUD SECTION (CONTACT LIST) -->
+<section class="crud-container">
+    <h2 class="section-title">Message Registry</h2>
+    
+    <div class="contact-list">
+        {% for contact in contacts %}
+            <div class="contact-item animate-up">
+                <div class="contact-detail">
+                    <h4>{{ contact.name }}</h4>
+                    <p>📧 {{ contact.email }} | 📞 {{ contact.phone }}</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Edit</a>
+                    <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Delete</a>
+                </div>
             </div>
-        </div>
-    {% empty %}
-        <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
-            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">No contacts found in your directory.</p>
-            <a href="{% url 'contact_add' %}" class="btn btn-primary">Create your first contact</a>
-        </div>
-    {% endfor %}
-</div>
+        {% empty %}
+            <div style="text-align: center; padding: 4rem; color: #636e72;">
+                <p>No messages have been recorded yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer style="background: #2d3436; padding: 3rem; text-align: center; color: #fdfdfd; font-size: 0.9rem;">
+    &copy; 2026 Premium Contact Management Portal. All rights reserved.
+</footer>
 {% endblock %}
